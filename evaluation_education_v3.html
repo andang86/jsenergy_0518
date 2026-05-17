@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>운용직 평가제도 — 조합원 교육자료</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f5f4f0;
+  --s1:#ffffff;
+  --s2:#f0eeea;
+  --s3:#e8e5e0;
+  --red:#c41e1e;
+  --red-l:#d63030;
+  --red-dim:#fce8e8;
+  --amber:#a06010;
+  --amber-dim:#fdf3dc;
+  --green:#1a7a38;
+  --green-dim:#e6f5ec;
+  --blue:#1a5a9a;
+  --blue-dim:#e8f0fa;
+  --text:#1a1917;
+  --muted:#5a5855;
+  --border:rgba(0,0,0,0.10);
+  --font:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,244,240,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:52px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-badge{
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:900;letter-spacing:0.08em;
+  padding:3px 8px;border-radius:2px;
+}
+.nav-title{font-size:13px;font-weight:700;color:var(--muted)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{
+  font-size:12px;color:var(--muted);text-decoration:none;
+  letter-spacing:0.04em;transition:color .15s;
+}
+.nav-links a:hover{color:var(--text)}
+
+/* ── HERO ── */
+.hero{
+  padding:96px 40px 80px;
+  max-width:920px;margin:0 auto;
+  border-bottom:1px solid var(--border);
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:28px;
+}
+.eyebrow-tag{
+  font-size:11px;font-weight:700;letter-spacing:0.12em;
+  color:var(--red);border:1px solid var(--red-dim);
+  padding:4px 12px;border-radius:2px;
+}
+.eyebrow-date{font-size:12px;color:var(--muted)}
+.hero h1{
+  font-size:clamp(30px,5vw,52px);font-weight:900;
+  line-height:1.2;color:var(--text);margin-bottom:24px;
+}
+.hero h1 .hl{color:var(--red)}
+.hero-sub{
+  font-size:17px;color:#3a3835;max-width:640px;
+  line-height:1.85;margin-bottom:40px;
+}
+.hero-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  max-width:640px;
+}
+.hs-item{
+  background:var(--s1);padding:20px 24px;
+}
+.hs-item .hs-num{
+  font-size:28px;font-weight:900;color:var(--red);
+  display:block;line-height:1;margin-bottom:6px;
+}
+.hs-item .hs-label{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* ── SECTION WRAPPER ── */
+.section{
+  padding:72px 40px;
+  max-width:920px;margin:0 auto;
+  border-bottom:1px solid var(--border);
+}
+.sec-label{
+  font-size:10px;font-weight:900;letter-spacing:0.15em;
+  color:var(--red);margin-bottom:8px;
+}
+.sec-title{
+  font-size:clamp(20px,3vw,28px);font-weight:900;
+  color:var(--text);margin-bottom:8px;line-height:1.3;
+}
+.sec-title .amber{color:var(--amber)}
+.sec-title .red{color:var(--red)}
+.sec-desc{font-size:15px;color:var(--muted);margin-bottom:36px;max-width:640px;line-height:1.7}
+
+/* ── PART DIVIDER ── */
+.part-label{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.part-label span{
+  font-size:11px;font-weight:700;letter-spacing:0.1em;
+  color:var(--muted);border-left:2px solid var(--red);
+  padding-left:10px;
+}
+.part-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── FLOW CHAIN ── */
+.flow-chain{display:flex;align-items:stretch;gap:0;margin-bottom:12px;flex-wrap:wrap}
+.fc-node{
+  flex:1;min-width:120px;
+  background:var(--s1);border:1px solid var(--border);
+  padding:18px 16px;text-align:center;
+  position:relative;
+}
+.fc-node.start{background:var(--red-dim);border-color:#e8b0b0}
+.fc-node.end{background:var(--s2)}
+.fc-node .fn-num{
+  font-size:10px;font-weight:700;letter-spacing:0.1em;
+  color:var(--muted);display:block;margin-bottom:6px;
+}
+.fc-node.start .fn-num{color:#b05050}
+.fc-node .fn-main{font-size:14px;font-weight:700;color:var(--text);display:block}
+.fc-node .fn-sub{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+.fc-node.start .fn-main{color:var(--red)}
+.fc-node.start .fn-sub{color:#a05050}
+.fc-arrow{
+  display:flex;align-items:center;
+  color:var(--red);font-size:20px;
+  padding:0 2px;flex-shrink:0;align-self:center;
+}
+.flow-caption{
+  font-size:13px;color:var(--muted);padding:12px 16px;
+  background:var(--s2);border:1px solid var(--border);
+  border-top:none;line-height:1.6;
+}
+.flow-caption strong{color:var(--amber)}
+
+/* ── COMPARISON TABLE ── */
+.comp-table{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.comp-table th{
+  padding:12px 16px;font-size:11px;font-weight:700;
+  letter-spacing:0.08em;color:var(--muted);
+  border-bottom:1px solid var(--border);text-align:left;
+}
+.comp-table td{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  vertical-align:top;line-height:1.6;
+}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table .col-company{color:var(--muted)}
+.comp-table .col-worker{color:var(--text)}
+.comp-table .col-worker strong{color:var(--red);font-weight:600}
+.comp-table .row-head td{
+  font-weight:700;font-size:13px;color:var(--text);
+  background:var(--s2);padding:10px 16px;
+}
+
+/* ── GRADE SYSTEM ── */
+.grade-block{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border:1px solid var(--border);
+  background:var(--border);margin-bottom:20px;
+}
+.grade-col{background:var(--s1);padding:24px 16px}
+.grade-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;
+  font-size:20px;font-weight:900;margin-bottom:14px;
+}
+.ba{background:#d4f0d4;color:#1a6a1a}
+.bb{background:#d0e8f8;color:#0a4a8a}
+.bc{background:#fde8c8;color:#8a4a00}
+.bd{background:#fdd0d0;color:#9a1010}
+.grade-col h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.grade-col .pct{font-size:11px;color:var(--muted);margin-bottom:16px}
+.grade-row{
+  display:flex;flex-direction:column;gap:6px;
+}
+.grade-pill{
+  font-size:11px;font-weight:700;padding:5px 10px;
+  border-radius:3px;display:flex;align-items:center;gap:6px;
+}
+.grade-pill::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pill-a{background:#d4f0d4;color:#1a6a1a}.pill-a::before{background:#1a6a1a}
+.pill-b{background:#d0e8f8;color:#0a4a8a}.pill-b::before{background:#0a4a8a}
+.pill-c{background:#fde8c8;color:#8a4a00}.pill-c::before{background:#8a4a00}
+.pill-d{background:#fdd0d0;color:#9a1010}.pill-d::before{background:#9a1010}
+.pill-no{background:var(--s3);color:var(--muted)}.pill-no::before{background:var(--muted)}
+
+/* ── PAY BARS ── */
+.pay-visual{display:flex;flex-direction:column;gap:8px;margin:24px 0}
+.pay-row{display:flex;align-items:center;gap:12px}
+.pay-grade-label{font-size:12px;font-weight:700;width:20px;text-align:center;flex-shrink:0}
+.pay-bar-wrap{flex:1;background:var(--s3);border-radius:2px;overflow:hidden;height:28px}
+.pay-bar{height:100%;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:700;border-radius:2px}
+.pay-amount{font-size:12px;font-weight:700;width:80px;text-align:right;flex-shrink:0}
+.bar-a{background:#2a7a2a;color:#fff;width:100%}
+.bar-b{background:#1a5a8a;color:#fff;width:50%}
+.pay-note{font-size:12px;color:var(--muted);margin-top:8px;padding-left:32px}
+
+/* ── 승진 TABLE ── */
+.promo-table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0}
+.promo-table th{
+  background:var(--s2);padding:10px 14px;
+  font-size:11px;font-weight:700;letter-spacing:0.08em;
+  color:var(--muted);text-align:left;border-bottom:1px solid var(--border);
+}
+.promo-table td{
+  padding:12px 14px;border-bottom:1px solid var(--border);
+  vertical-align:top;color:var(--text);line-height:1.5;
+}
+.promo-table tr:last-child td{border-bottom:none}
+.promo-table .cell-block{color:var(--red);font-weight:600}
+.promo-table .cell-ok{color:var(--green);font-weight:500}
+
+/* ── C GRADE PIPELINE ── */
+.c-pipeline{
+  display:flex;align-items:center;flex-wrap:wrap;gap:0;
+  margin:20px 0;
+}
+.c-step{
+  flex:1;min-width:90px;
+  background:var(--s1);border:1px solid #e8c0c0;
+  padding:14px 12px;text-align:center;
+}
+.c-step .cs-title{font-size:12px;font-weight:700;color:var(--red);display:block}
+.c-step .cs-sub{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.c-step.danger{background:var(--red-dim);border-color:#d09090}
+.c-step.danger .cs-title{color:#9a1010}
+.c-arrow{color:#c09090;font-size:18px;padding:0 4px;flex-shrink:0}
+
+/* ── REASON CARDS ── */
+.reason-cards{display:flex;flex-direction:column;gap:0;border:1px solid var(--border)}
+.reason-card{
+  display:grid;grid-template-columns:200px 1fr;
+  border-bottom:1px solid var(--border);
+}
+.reason-card:last-child{border-bottom:none}
+.reason-left{
+  background:var(--s2);padding:28px 24px;
+  border-right:1px solid var(--border);
+}
+.reason-num{
+  font-size:48px;font-weight:900;color:#ddd8d0;
+  line-height:1;display:block;margin-bottom:12px;
+}
+.reason-left h3{font-size:15px;font-weight:700;color:var(--text);line-height:1.4}
+.reason-right{padding:28px 28px;background:var(--s1)}
+.reason-right p{
+  font-size:14px;color:#3a3835;line-height:1.8;
+  margin-bottom:16px;
+}
+.reason-right p:last-child{margin-bottom:0}
+.reason-right strong{color:var(--text);font-weight:700}
+.reason-right .r-highlight{
+  background:var(--red-dim);border-left:3px solid var(--red);
+  padding:12px 16px;font-size:13px;color:#7a1515;
+  line-height:1.6;border-radius:0 2px 2px 0;
+  margin-top:8px;
+}
+
+/* ── CASE EXAMPLES ── */
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.case-item{
+  background:var(--s1);border:1px solid var(--border);
+  border-top:3px solid var(--red);
+  padding:20px 20px;
+}
+.case-item .case-scenario{
+  font-size:12px;font-weight:700;letter-spacing:0.06em;
+  color:var(--red);margin-bottom:8px;
+}
+.case-item .case-q{
+  font-size:13px;color:#3a3835;font-style:italic;
+  margin-bottom:10px;line-height:1.6;border-left:2px solid var(--s3);
+  padding-left:12px;
+}
+.case-item .case-a{
+  font-size:13px;color:var(--muted);line-height:1.6;
+}
+
+/* ── CONTRAST ROWS ── */
+.contrast{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin:24px 0}
+.contrast-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.contrast-row:last-child{border-bottom:none}
+.contrast-row.header{background:var(--s3)}
+.contrast-company,.contrast-worker{padding:16px 20px}
+.contrast-company{border-right:1px solid var(--border)}
+.contrast-row.header .contrast-company,
+.contrast-row.header .contrast-worker{
+  font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--muted);
+  padding:10px 20px;
+}
+.contrast-company p{font-size:13px;color:var(--muted);line-height:1.6}
+.contrast-worker p{font-size:13px;color:var(--text);line-height:1.6}
+.contrast-worker strong{color:var(--red);font-weight:700}
+
+/* ── 3차 회의안 변경 ── */
+.change-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.change-item{
+  border:1px solid var(--border);border-radius:3px;
+  overflow:hidden;
+}
+.change-header{
+  padding:10px 16px;background:var(--s3);
+  font-size:12px;font-weight:700;color:var(--muted);
+  letter-spacing:0.05em;
+}
+.change-body{padding:14px 16px}
+.change-from,.change-to{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.change-from:last-child,.change-to:last-child{margin-bottom:0}
+.tag-from{
+  font-size:10px;font-weight:700;background:var(--s3);
+  color:var(--muted);padding:2px 6px;border-radius:2px;
+  flex-shrink:0;margin-top:2px;
+}
+.tag-to{
+  font-size:10px;font-weight:700;background:var(--green-dim);
+  color:var(--green);padding:2px 6px;border-radius:2px;
+  flex-shrink:0;margin-top:2px;
+}
+.change-text{font-size:12px;color:var(--muted);line-height:1.5}
+.change-text.improved{color:var(--text)}
+.change-caution{
+  grid-column:1/-1;
+  background:var(--amber-dim);border:1px solid #c8a060;
+  padding:14px 18px;border-radius:3px;
+  font-size:13px;color:#6a3a00;line-height:1.6;
+}
+.change-caution strong{color:var(--amber);font-weight:700}
+
+/* ── DEMANDS ── */
+.demand-split{display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--border);background:var(--border);
+}
+.demand-col{background:var(--s1)}
+.demand-col-header{
+  padding:14px 20px;background:var(--s2);
+  border-bottom:1px solid var(--border);
+  font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--muted);
+}
+.demand-col-header.reject{color:var(--red)}
+.demand-col-header.require{color:var(--green)}
+.demand-item{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.demand-item:last-child{border-bottom:none}
+.di-icon{
+  width:22px;height:22px;border-radius:2px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;margin-top:2px;
+}
+.di-icon.x{background:var(--red-dim);color:var(--red)}
+.di-icon.o{background:var(--green-dim);color:var(--green)}
+.di-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.di-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ── LEGAL BOX ── */
+.legal-box{
+  background:var(--blue-dim);border:1px solid #90b8d8;
+  padding:20px 24px;margin-top:24px;border-radius:3px;
+}
+.legal-box .lb-title{
+  font-size:12px;font-weight:700;color:var(--blue);
+  letter-spacing:0.06em;margin-bottom:8px;display:flex;
+  align-items:center;gap:8px;
+}
+.legal-box p{font-size:13px;color:#1a3a5a;line-height:1.7}
+.legal-box strong{color:var(--blue);font-weight:600}
+
+/* ── CONCLUSION ── */
+.conclusion{
+  padding:96px 40px;
+  max-width:920px;margin:0 auto;
+  text-align:center;
+}
+.conclusion blockquote{
+  font-size:clamp(20px,3vw,30px);font-weight:900;
+  color:var(--text);line-height:1.55;margin-bottom:40px;
+}
+.conclusion blockquote em{font-style:normal;color:var(--red)}
+.conc-checklist{
+  display:inline-flex;flex-direction:column;align-items:flex-start;
+  gap:10px;text-align:left;margin-bottom:48px;
+}
+.conc-check{
+  display:flex;align-items:center;gap:10px;
+  font-size:14px;color:var(--muted);
+}
+.conc-check::before{
+  content:'→';color:var(--red);font-weight:700;flex-shrink:0;
+}
+.conc-final{
+  font-size:13px;color:var(--muted);
+  border-top:1px solid var(--border);padding-top:32px;
+  letter-spacing:0.04em;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--s1);border-top:1px solid var(--border);
+  padding:28px 40px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:16px;
+}
+.footer-brand{font-size:13px;font-weight:700;color:var(--muted)}
+.footer-note{font-size:12px;color:var(--muted);opacity:0.6}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .nav{padding:0 20px}.nav-links{display:none}
+  .hero,.section,.conclusion{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:28px}
+  .hero-summary{grid-template-columns:1fr}
+  .flow-chain{flex-direction:column}.fc-arrow{transform:rotate(90deg);text-align:center}
+  .grade-block{grid-template-columns:repeat(2,1fr)}
+  .reason-card{grid-template-columns:1fr}
+  .reason-left{border-right:none;border-bottom:1px solid var(--border)}
+  .case-grid,.change-grid{grid-template-columns:1fr}
+  .contrast-row,.demand-split{grid-template-columns:1fr}
+  .contrast-company{border-right:none;border-bottom:1px solid var(--border)}
+  footer{padding:20px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-badge">화섬식품노조 JS에너지지회</span>
+    <span class="nav-title">운용직 평가제도 조합원 교육자료</span>
+  </div>
+  <div class="nav-links">
+    <a href="#structure">구조</a>
+    <a href="#grade">등급</a>
+    <a href="#why">문제점</a>
+    <a href="#3rd">3차 회의안</a>
+    <a href="#demands">요구안</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-tag">조합원 교육자료</span>
+    <span class="eyebrow-date">운용직 평가제도 — 전체 내용 분석</span>
+  </div>
+  <h1>회사가 하려는 것은<br><span class="hl">단순한 평가가 아닙니다</span></h1>
+  <p class="hero-sub">
+    회사안의 핵심은 생산직 노동자를 A·B·C·D 등급으로 나누고,
+    그 결과를 <strong style="color:var(--text)">성과급·승진·조장반장 직책·인사관리</strong> 모두에 연결하는 것입니다.
+    이 자료는 회사안 전체 구조와 생산직 노동자에게 실제로 어떤 영향을 주는지,
+    그리고 노동조합이 왜 문제를 제기하는지를 설명합니다.
+  </p>
+  <div class="hero-summary">
+    <div class="hs-item">
+      <span class="hs-num">5개</span>
+      <span class="hs-label">평가 결과가 연결되는<br>인사 항목</span>
+    </div>
+    <div class="hs-item">
+      <span class="hs-num">A→D</span>
+      <span class="hs-label">강제 상대평가<br>등급 분포</span>
+    </div>
+    <div class="hs-item">
+      <span class="hs-num">月10만</span>
+      <span class="hs-label">A등급과 C등급<br>성과급 격차</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: 구조 -->
+<section class="section" id="structure">
+  <div class="sec-label">01 — 핵심 구조</div>
+  <h2 class="sec-title">평가 하나가 <span class="amber">다섯 가지를 결정</span>합니다</h2>
+  <p class="sec-desc">회사는 이 제도를 "평가제도"라고 부르지만, 실제로는 하나의 평가 결과가 임금·승진·직책·배치·관리 전체에 연결되는 구조입니다.</p>
+
+  <div class="part-label"><span>회사안 전체 흐름</span></div>
+  <div class="flow-chain">
+    <div class="fc-node start">
+      <span class="fn-num">시작</span>
+      <span class="fn-main">반기 인사평가</span>
+      <span class="fn-sub">상급자 평가 + 다면평가<br>KPI 달성 / 교육 이수</span>
+    </div>
+    <div class="fc-arrow">→</div>
+    <div class="fc-node">
+      <span class="fn-num">결과</span>
+      <span class="fn-main">A / B / C / D 등급</span>
+      <span class="fn-sub">상대평가 강제분포<br>A 25% · B 50% · C↑</span>
+    </div>
+    <div class="fc-arrow">→</div>
+    <div class="fc-node">
+      <span class="fn-num">연결①</span>
+      <span class="fn-main">성과급 차등 지급</span>
+      <span class="fn-sub">A 월 10만 / B 5만<br>C·D 0원</span>
+    </div>
+    <div class="fc-arrow">→</div>
+    <div class="fc-node">
+      <span class="fn-num">연결②</span>
+      <span class="fn-main">승진 기준 반영</span>
+      <span class="fn-sub">A등급 이력 필수<br>C등급 이력 시 차단</span>
+    </div>
+    <div class="fc-arrow">→</div>
+    <div class="fc-node end">
+      <span class="fn-num">연결③</span>
+      <span class="fn-main">직책 임명·해임</span>
+      <span class="fn-sub">조장·반장·직장<br>직책 유지도 평가 연동</span>
+    </div>
+  </div>
+  <div class="flow-caption">
+    상대평가 구조에서는 <strong>모두가 성실히 일해도 누군가는 반드시 낮은 등급을 받아야</strong> 합니다. 이것은 구조적으로 설계된 결과이며, 개인의 노력으로 피할 수 없습니다.
+  </div>
+
+  <br>
+  <div class="part-label"><span>회사 표현 vs 노동자 현실</span></div>
+  <div class="contrast">
+    <div class="contrast-row header">
+      <div class="contrast-company">회사가 말하는 것</div>
+      <div class="contrast-worker">노동자가 실제로 느끼는 것</div>
+    </div>
+    <div class="contrast-row">
+      <div class="contrast-company"><p>공정한 평가로 우수자를 보상한다</p></div>
+      <div class="contrast-worker"><p>누가 평가하느냐에 따라 결과가 달라진다. <strong>보상 총액이 정해져 있으면 동료끼리 경쟁하는 구조</strong>다.</p></div>
+    </div>
+    <div class="contrast-row">
+      <div class="contrast-company"><p>개선이 필요한 인원을 관리한다</p></div>
+      <div class="contrast-worker"><p>C등급을 받으면 <strong>낙인이 찍히고</strong> 시정안·합의서·재평가·직책심의까지 이어진다.</p></div>
+    </div>
+    <div class="contrast-row">
+      <div class="contrast-company"><p>리더십을 갖춘 인재를 직책에 임명한다</p></div>
+      <div class="contrast-worker"><p>회사 평가에서 높은 점수를 받는 사람이 직책을 맡는다. <strong>현장 신뢰와 평가 점수는 다를 수 있다.</strong></p></div>
+    </div>
+    <div class="contrast-row">
+      <div class="contrast-company"><p>인사관리를 체계화한다</p></div>
+      <div class="contrast-worker"><p>평가를 통해 임금·승진·직책·배치 모두를 <strong>회사가 통제</strong>하는 구조를 만든다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: 등급 구조 -->
+<section class="section" id="grade">
+  <div class="sec-label">02 — 등급 구조</div>
+  <h2 class="sec-title">A·B·C·D 등급, <span class="red">내 삶에 무슨 일이 생기나</span></h2>
+  <p class="sec-desc">등급은 단순한 점수가 아닙니다. 성과급·승진·직책에 연결되는 인사상 결정입니다.</p>
+
+  <div class="part-label"><span>등급별 분포와 영향</span></div>
+  <div class="grade-block">
+    <div class="grade-col">
+      <div class="grade-badge ba">A</div>
+      <h3>우수</h3>
+      <div class="pct">전체 약 25%</div>
+      <div class="grade-row">
+        <div class="grade-pill pill-a">성과급 월 10만원</div>
+        <div class="grade-pill pill-a">승진 가산점</div>
+        <div class="grade-pill pill-a">직책 임명 우선</div>
+      </div>
+    </div>
+    <div class="grade-col">
+      <div class="grade-badge bb">B</div>
+      <h3>보통</h3>
+      <div class="pct">전체 약 50%</div>
+      <div class="grade-row">
+        <div class="grade-pill pill-b">성과급 월 5만원</div>
+        <div class="grade-pill pill-b">승진 기본 요건</div>
+        <div class="grade-pill pill-b">직책 유지 가능</div>
+      </div>
+    </div>
+    <div class="grade-col">
+      <div class="grade-badge bc">C</div>
+      <h3>개선 필요</h3>
+      <div class="pct">전체 약 15~25%</div>
+      <div class="grade-row">
+        <div class="grade-pill pill-c">성과급 0원</div>
+        <div class="grade-pill pill-c">승진 요건 미충족</div>
+        <div class="grade-pill pill-c">관리 대상 분류</div>
+        <div class="grade-pill pill-c">2회 시 시정안</div>
+      </div>
+    </div>
+    <div class="grade-col">
+      <div class="grade-badge bd">D</div>
+      <h3>극하위</h3>
+      <div class="pct">강제 배정</div>
+      <div class="grade-row">
+        <div class="grade-pill pill-d">성과급 0원</div>
+        <div class="grade-pill pill-d">직책 즉시 해임</div>
+        <div class="grade-pill pill-d">개선기간·재평가</div>
+        <div class="grade-pill pill-d">인사조치 가능</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-label"><span>성과급 격차 시각화</span></div>
+  <div class="pay-visual">
+    <div class="pay-row">
+      <div class="pay-grade-label" style="color:#1a6a1a">A</div>
+      <div class="pay-bar-wrap"><div class="pay-bar bar-a">월 10만원</div></div>
+      <div class="pay-amount" style="color:#1a6a1a">100,000원</div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-grade-label" style="color:#0a4a8a">B</div>
+      <div class="pay-bar-wrap"><div class="pay-bar bar-b" style="width:50%">월 5만원</div></div>
+      <div class="pay-amount" style="color:#0a4a8a">50,000원</div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-grade-label" style="color:#8a4a00">C</div>
+      <div class="pay-bar-wrap"><div class="pay-bar" style="background:var(--s3);width:100%;color:var(--muted);justify-content:center">미지급</div></div>
+      <div class="pay-amount" style="color:var(--muted)">0원</div>
+    </div>
+    <div class="pay-row">
+      <div class="pay-grade-label" style="color:#9a1010">D</div>
+      <div class="pay-bar-wrap"><div class="pay-bar" style="background:var(--s3);width:100%;color:var(--muted);justify-content:center">미지급</div></div>
+      <div class="pay-amount" style="color:var(--muted)">0원</div>
+    </div>
+  </div>
+  <p class="pay-note">기본급이 낮고 성과급·수당 비중이 큰 사업장일수록, 이 격차는 사실상 <span style="color:#8a4a00;font-weight:700">임금 차별</span>로 체감됩니다.</p>
+
+  <br>
+  <div class="part-label"><span>승진 요건과 평가 연동</span></div>
+  <table class="promo-table">
+    <thead>
+      <tr>
+        <th>승진 구분</th>
+        <th>재직 요건</th>
+        <th>A등급 요건</th>
+        <th>C등급 제한</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong style="color:var(--text)">기사 승진</strong></td>
+        <td>사원 3년 이상</td>
+        <td class="cell-ok">최근 3년간 A등급 1회 이상</td>
+        <td class="cell-block">C등급 이력 시 차단</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--text)">선임 승진</strong></td>
+        <td>기사 3년 이상</td>
+        <td class="cell-ok">최근 3년간 A등급 2회 이상</td>
+        <td class="cell-block">C등급 이력 시 차단</td>
+      </tr>
+      <tr>
+        <td><strong style="color:var(--text)">특진</strong></td>
+        <td>해당 직급 1년 이상</td>
+        <td class="cell-ok">최근 1년간 A등급 2회 이상</td>
+        <td class="cell-block">C등급 이력 시 차단</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="font-size:12px;color:var(--muted);padding:10px 14px">
+          ※ 공통: 징계 이력이 있으면 승진 제한 적용. 한 번 C등급을 받으면 이후 수 년간 승진에서 불이익을 받을 수 있습니다.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="part-label" style="margin-top:32px"><span>C등급이 걸리면 무슨 일이 생기나</span></div>
+  <div class="c-pipeline">
+    <div class="c-step">
+      <span class="cs-title">C등급 최초</span>
+      <span class="cs-sub">성과급 0원<br>승진 제한</span>
+    </div>
+    <div class="c-arrow">→</div>
+    <div class="c-step">
+      <span class="cs-title">C등급 2회</span>
+      <span class="cs-sub">시정안 제출<br>요구됨</span>
+    </div>
+    <div class="c-arrow">→</div>
+    <div class="c-step">
+      <span class="cs-title">업무개선<br>합의서 작성</span>
+      <span class="cs-sub">향후 불이익<br>근거자료</span>
+    </div>
+    <div class="c-arrow">→</div>
+    <div class="c-step">
+      <span class="cs-title">3개월<br>개선기간</span>
+      <span class="cs-sub">지속 감시</span>
+    </div>
+    <div class="c-arrow">→</div>
+    <div class="c-step">
+      <span class="cs-title">재평가</span>
+      <span class="cs-sub">직책자는<br>직책심의</span>
+    </div>
+    <div class="c-arrow">→</div>
+    <div class="c-step danger">
+      <span class="cs-title">직책 해임<br>또는 D등급</span>
+      <span class="cs-sub">즉시 조치<br>가능</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: 왜 문제인가 -->
+<section class="section" id="why">
+  <div class="sec-label">03 — 생산직과 맞지 않는 이유</div>
+  <h2 class="sec-title">현장은 <span class="red">함께 일하는 곳</span>입니다</h2>
+  <p class="sec-desc">한국노동연구원은 평가제도의 공정성은 회사가 "공정하다"고 말한다고 생기는 것이 아니라, 노동자가 납득할 수 있어야 성립한다고 설명합니다. 생산직 현장에서 이 제도가 공감을 얻기 어려운 이유를 하나씩 살펴봅니다.</p>
+
+  <div class="reason-cards">
+
+    <div class="reason-card">
+      <div class="reason-left">
+        <span class="reason-num">01</span>
+        <h3>생산직 성과는 개인이 아니라 조가 만든다</h3>
+      </div>
+      <div class="reason-right">
+        <p>설비가 멈추면 내 점수도 떨어집니다. 원료 품질이 나쁘면 불량이 납니다. 인력이 부족하면 작업량·안전·품질 모두 영향을 받습니다. 어느 조에 배속됐는지, 어떤 공정을 맡았는지에 따라 결과가 달라집니다.</p>
+        <p><strong>회사가 해결해야 할 문제가 개인의 낮은 점수로 전가됩니다.</strong> 생산직 평가 전문가들도 평가 목적이 처우 차등에 지나치게 쏠리면 생산직 특성을 반영하기 어렵다고 지적합니다.</p>
+        <div class="r-highlight">"설비 노후화 → 생산성 부족 / 인력 부족 → 업무처리 미흡 / 안전조치 미비 → 작업태도 문제" — 회사 책임이 개인 점수로 바뀝니다.</div>
+      </div>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-left">
+        <span class="reason-num">02</span>
+        <h3>상대평가는 현장 협업을 깨뜨린다</h3>
+      </div>
+      <div class="reason-right">
+        <p>생산직은 서로 도와야 합니다. 설비 이상을 공유하고, 위험작업 때 서로 봐주고, 신규자에게 작업 노하우를 알려주는 것이 현장의 기본입니다.</p>
+        <p><strong>상대평가는 동료를 협력자가 아니라 경쟁자로 만듭니다.</strong> 모두가 열심히 일해도 누군가는 반드시 낮은 등급을 받아야 합니다. 이것은 공정한 평가가 아니라 강제 줄 세우기입니다.</p>
+        <div class="r-highlight">상대평가 → 동료 불신 → 노하우 공유 감소 → 신규자 고립 → 안전사고 위험 증가로 이어질 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-left">
+        <span class="reason-num">03</span>
+        <h3>안전 문제와 고충을 말하기 어려워진다</h3>
+      </div>
+      <div class="reason-right">
+        <p>평가가 성과급·승진과 연결되면 노동자는 위험을 말하기 어려워집니다. 위험해서 작업을 멈춰야 할 때 낮은 평가가 두려워 참게 됩니다. 설비 이상을 보고하면 생산 차질 책임을 질까 봐 망설입니다.</p>
+        <p><strong>안전을 말하기 어렵게 만드는 평가제도는 그 자체로 위험합니다.</strong> 아차사고를 숨기고, 인력 부족을 침묵하고, 노조에 상담하는 것조차 위축되는 상황이 만들어집니다.</p>
+        <div class="r-highlight">조합활동 불이익 금지 조항이 3차 회의안에 추가됐지만, 실제 현장에서 "찍힐까 봐" 느끼는 압박은 조항 하나로 해결되지 않습니다.</div>
+      </div>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-left">
+        <span class="reason-num">04</span>
+        <h3>평가와 돈이 연결되면 수용성은 더 낮아진다</h3>
+      </div>
+      <div class="reason-right">
+        <p>한국노동연구원 연구는 성과연동형 임금에서 기여와 보상 사이의 명확한 상관관계가 없으면 노동자 수용성이 낮아진다고 설명합니다. 임금 격차를 조직이 정당하게 설명하지 못하면 비합리적이라는 반발을 받습니다.</p>
+        <p>조합원들은 당연히 이렇게 묻습니다. <strong>"왜 내가 C등급인가? 설비 문제인데 왜 내 점수인가? 조장이 나를 싫어해서 낮게 준 것 아닌가?"</strong></p>
+        <div class="r-highlight">이 질문에 명확히 답하지 못하면 평가제도는 공정성이 아니라 불신을 만듭니다.</div>
+      </div>
+    </div>
+
+    <div class="reason-card">
+      <div class="reason-left">
+        <span class="reason-num">05</span>
+        <h3>조장·반장이 회사 통제라인이 될 수 있다</h3>
+      </div>
+      <div class="reason-right">
+        <p>평가제도가 직책 임명·해임과 연결되면 조장·반장은 회사 눈치를 더 볼 수밖에 없습니다. 현장 노동자 입장을 대변하면 낮은 평가를 받을 수 있고, 직책 유지에 불리해질 수 있습니다.</p>
+        <p>직책자 임명 기준에서 인사평가 점수가 50%를 차지합니다. <strong>현장에서 신뢰를 받는 사람이 아니라, 회사 평가에서 높은 점수를 받는 사람이 직책을 맡게 됩니다.</strong></p>
+        <div class="r-highlight">조장·반장이 현장 대표가 아니라 회사 지시 전달자로 바뀌면, 현장 고충이 위로 올라가기 어려워집니다.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <br>
+  <div class="part-label"><span>현장에서 생길 수 있는 실제 상황</span></div>
+  <div class="case-grid">
+    <div class="case-item">
+      <div class="case-scenario">시나리오 A — 설비 문제</div>
+      <p class="case-q">"내 구역 설비가 자주 멈춰서 생산 목표를 못 맞췄는데, 그게 내 C등급 이유라고 한다."</p>
+      <p class="case-a">설비 노후화는 회사가 해결해야 할 문제입니다. 하지만 상대평가에서는 그 결과가 개인 점수로 전가됩니다. 이의제기 절차가 없으면 반박할 방법이 없습니다.</p>
+    </div>
+    <div class="case-item">
+      <div class="case-scenario">시나리오 B — 공정 배치</div>
+      <p class="case-q">"나는 힘든 공정인데 옆 조는 쉬운 공정이다. 같은 기준으로 비교하면 불리하다."</p>
+      <p class="case-a">공정 난이도, 교대 조건, 인력 구성에 따라 결과가 달라집니다. 이를 보정하는 장치가 없는 상대평가는 공정하지 않습니다.</p>
+    </div>
+    <div class="case-item">
+      <div class="case-scenario">시나리오 C — 안전 신고</div>
+      <p class="case-q">"위험해서 작업을 멈췄더니 조장이 생산 차질을 이유로 낮게 평가했다."</p>
+      <p class="case-a">작업중지권은 법적 권리입니다. 하지만 평가가 성과급과 연결되면 이 권리를 쓰기가 점점 어려워집니다.</p>
+    </div>
+    <div class="case-item">
+      <div class="case-scenario">시나리오 D — 노조 활동</div>
+      <p class="case-q">"조합 집회에 참석한 뒤 다음 평가에서 낮은 점수를 받았다. 관련이 있는 것 같다."</p>
+      <p class="case-a">3차 회의안에 조합활동 불이익 금지 문구가 추가됐지만, 실제 평가 사유를 입증하기는 어렵습니다. 제도적 장치가 더 필요합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: 3차 회의안 -->
+<section class="section" id="3rd">
+  <div class="sec-label">04 — 3차 회의안</div>
+  <h2 class="sec-title">일부는 바뀌었지만, <span class="amber">핵심은 그대로</span>입니다</h2>
+  <p class="sec-desc">3차 교섭 회의를 거쳐 일부 내용이 수정됐습니다. 어떤 부분이 바뀌었고, 어떤 부분이 유지됐는지 확인합니다.</p>
+
+  <div class="change-grid">
+    <div class="change-item">
+      <div class="change-header">평가 방식</div>
+      <div class="change-body">
+        <div class="change-from"><span class="tag-from">전</span><span class="change-text">상대평가 중심으로 운영</span></div>
+        <div class="change-to"><span class="tag-to">후</span><span class="change-text improved">상대평가로 진행하되, 노측이 합리적인 절대평가안 제시 시 전환 가능</span></div>
+      </div>
+    </div>
+    <div class="change-item">
+      <div class="change-header">평가자 구성</div>
+      <div class="change-body">
+        <div class="change-from"><span class="tag-from">전</span><span class="change-text">상급자 평가 중심</span></div>
+        <div class="change-to"><span class="tag-to">후</span><span class="change-text improved">본인·조장·반장·파트장·팀장·조원 포함 다면평가 예시 추가</span></div>
+      </div>
+    </div>
+    <div class="change-item">
+      <div class="change-header">결과 공개</div>
+      <div class="change-body">
+        <div class="change-from"><span class="tag-from">전</span><span class="change-text">개인 등급 통보 중심</span></div>
+        <div class="change-to"><span class="tag-to">후</span><span class="change-text improved">개인별 평가결과 즉시 공개, 등급 점수와 분포 공개</span></div>
+      </div>
+    </div>
+    <div class="change-item">
+      <div class="change-header">조합활동 보호</div>
+      <div class="change-body">
+        <div class="change-from"><span class="tag-from">전</span><span class="change-text">명확한 규정 없음</span></div>
+        <div class="change-to"><span class="tag-to">후</span><span class="change-text improved">조합활동·집단적 노사관계 활동으로 불이익 금지 문구 추가</span></div>
+      </div>
+    </div>
+    <div class="change-caution">
+      <strong>그러나 핵심 구조는 바뀌지 않았습니다</strong><br>
+      3차 회의안은 "최종 합의와 동시에 제도 효력 발생, 평가결과는 실제 보상 지급과 당해 인사평가에 반영"을 명시했습니다. 상대평가 기조, 성과급 차등, 승진 연동, C등급 관리 파이프라인은 그대로 유지됩니다.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: 요구안 -->
+<section class="section" id="demands">
+  <div class="sec-label">05 — 노동조합 요구</div>
+  <h2 class="sec-title">우리가 요구하는 것</h2>
+  <p class="sec-desc">노동조합은 평가제도 자체를 무조건 반대하는 것이 아닙니다. 생산직 현장 조건을 반영하지 않은 이 제도에 반대합니다.</p>
+
+  <div class="demand-split">
+    <div class="demand-col">
+      <div class="demand-col-header reject">✕ 반대 — 이것은 받아들일 수 없습니다</div>
+      <div class="demand-item">
+        <div class="di-icon x">✕</div>
+        <div>
+          <div class="di-title">상대평가 반대</div>
+          <div class="di-desc">전체를 강제로 줄 세우는 방식은 생산직 협업노동의 특성과 맞지 않습니다</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon x">✕</div>
+        <div>
+          <div class="di-title">평가결과 성과급 직접 삭감 금지</div>
+          <div class="di-desc">평가등급을 근거로 성과급을 미지급하거나 삭감하는 것을 반대합니다</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon x">✕</div>
+        <div>
+          <div class="di-title">C등급 자동 불이익 금지</div>
+          <div class="di-desc">C등급이 승진 자동 차단, 직책 해임으로 연결되는 구조에 반대합니다</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon x">✕</div>
+        <div>
+          <div class="di-title">평가 단독 직책 해임 금지</div>
+          <div class="di-desc">평가등급 하나만으로 조장·반장을 해임하는 것을 반대합니다</div>
+        </div>
+      </div>
+    </div>
+    <div class="demand-col" style="border-left:1px solid var(--border)">
+      <div class="demand-col-header require">○ 요구 — 이것이 보장되어야 합니다</div>
+      <div class="demand-item">
+        <div class="di-icon o">○</div>
+        <div>
+          <div class="di-title">현장 조건 반영</div>
+          <div class="di-desc">설비상태·인력부족·공정 난이도·교대 조건이 평가에 반영되어야 합니다</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon o">○</div>
+        <div>
+          <div class="di-title">안전·조합활동 완전 보호</div>
+          <div class="di-desc">위험신고·작업중지·아차사고 보고·노조활동으로 불이익 금지, 제도적 보장 필요</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon o">○</div>
+        <div>
+          <div class="di-title">평가기준·결과 완전 공개</div>
+          <div class="di-desc">기준·점수·사유·평가자 구성·등급 분포 공개, 노동조합 조력 포함 이의제기권 보장</div>
+        </div>
+      </div>
+      <div class="demand-item">
+        <div class="di-icon o">○</div>
+        <div>
+          <div class="di-title">시범운영 후 본시행</div>
+          <div class="di-desc">최소 6개월~1년 시범운영, 조합원 의견 수렴 후 본시행 여부 결정</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legal-box">
+    <div class="lb-title">⚖ 법적 근거 — 취업규칙 불이익변경</div>
+    <p>이 제도는 기존에 없던 성과급 차등·승진 제한·직책 해임 요건을 새로 만드는 것이므로, <strong>근로기준법 제94조에 따른 취업규칙 불이익변경 절차</strong>를 반드시 거쳐야 합니다. 전체 직원의 과반수 이상의 동의 없이 시행하면 효력이 없습니다.</p>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<div class="conclusion">
+  <blockquote>
+    현장은 <em>함께 일하는 곳</em>입니다.<br>
+    노동자를 등급으로 나누고 경쟁시키는 제도는<br>
+    공정한 평가가 아니라 <em>통제의 도구</em>입니다.
+  </blockquote>
+  <div class="conc-checklist">
+    <div class="conc-check">회사 책임을 개인 점수로 전가하는 구조에 반대합니다</div>
+    <div class="conc-check">현장 협업을 파괴하는 상대평가에 반대합니다</div>
+    <div class="conc-check">안전 발언을 위축시키는 평가 연동에 반대합니다</div>
+    <div class="conc-check">조장·반장을 회사 통제라인으로 만드는 구조에 반대합니다</div>
+    <div class="conc-check">조합원 동의 없는 불이익변경 시행에 반대합니다</div>
+  </div>
+  <p class="conc-final">화섬식품노조 JS에너지지회 · 조합원 교육자료 · 무단 배포 금지</p>
+</div>
+
+<footer>
+  <span class="footer-brand">화섬식품노조 JS에너지지회 — 운용직 평가제도 조합원 교육자료</span>
+  <span class="footer-note"></span>
+</footer>
+
+</body>
+</html>
