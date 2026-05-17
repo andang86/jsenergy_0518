@@ -304,7 +304,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:
 .contrast{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin:24px 0}
 .contrast-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
 .contrast-row:last-child{border-bottom:none}
-.contrast-row.header{background:var(--s3)}
+.contrast-row.header{background:var(--s2)}
 .contrast-company,.contrast-worker{padding:16px 20px}
 .contrast-company{border-right:1px solid var(--border)}
 .contrast-row.header .contrast-company,
@@ -315,6 +315,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:
 .contrast-company p{font-size:13px;color:var(--muted);line-height:1.6}
 .contrast-worker p{font-size:13px;color:var(--text);line-height:1.6}
 .contrast-worker strong{color:var(--red);font-weight:700}
+.contrast-mobile-label{display:none;font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--muted);margin-bottom:6px}
 
 /* ── 3차 회의안 변경 ── */
 .change-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
@@ -439,9 +440,26 @@ footer{
   .reason-card{grid-template-columns:1fr}
   .reason-left{border-right:none;border-bottom:1px solid var(--border)}
   .case-grid,.change-grid{grid-template-columns:1fr}
-  .contrast-row,.demand-split{grid-template-columns:1fr}
-  .contrast-company{border-right:none;border-bottom:1px solid var(--border)}
+  .demand-split{grid-template-columns:1fr}
   footer{padding:20px;flex-direction:column;text-align:center}
+
+  /* 대비표 모바일 — 헤더 숨기고 카드형으로 */
+  .contrast-row.header{display:none}
+  .contrast-row{grid-template-columns:1fr;border-bottom:none}
+  .contrast-row:last-child{border-bottom:none}
+  .contrast-company{
+    border-right:none;
+    border-bottom:none;
+    padding:14px 16px 0;
+    background:var(--s2);
+  }
+  .contrast-worker{
+    padding:10px 16px 14px;
+    border-bottom:1px solid var(--border);
+    background:var(--s1);
+  }
+  .contrast-row:last-child .contrast-worker{border-bottom:none}
+  .contrast-mobile-label{display:block}
 }
 </style>
 </head>
@@ -541,20 +559,20 @@ footer{
       <div class="contrast-worker">노동자가 실제로 느끼는 것</div>
     </div>
     <div class="contrast-row">
-      <div class="contrast-company"><p>공정한 평가로 우수자를 보상한다</p></div>
-      <div class="contrast-worker"><p>누가 평가하느냐에 따라 결과가 달라진다. <strong>보상 총액이 정해져 있으면 동료끼리 경쟁하는 구조</strong>다.</p></div>
+      <div class="contrast-company"><span class="contrast-mobile-label">회사 표현</span><p>공정한 평가로 우수자를 보상한다</p></div>
+      <div class="contrast-worker"><span class="contrast-mobile-label">노동자 현실</span><p>누가 평가하느냐에 따라 결과가 달라진다. <strong>보상 총액이 정해져 있으면 동료끼리 경쟁하는 구조</strong>다.</p></div>
     </div>
     <div class="contrast-row">
-      <div class="contrast-company"><p>개선이 필요한 인원을 관리한다</p></div>
-      <div class="contrast-worker"><p>C등급을 받으면 <strong>낙인이 찍히고</strong> 시정안·합의서·재평가·직책심의까지 이어진다.</p></div>
+      <div class="contrast-company"><span class="contrast-mobile-label">회사 표현</span><p>개선이 필요한 인원을 관리한다</p></div>
+      <div class="contrast-worker"><span class="contrast-mobile-label">노동자 현실</span><p>C등급을 받으면 <strong>낙인이 찍히고</strong> 시정안·합의서·재평가·직책심의까지 이어진다.</p></div>
     </div>
     <div class="contrast-row">
-      <div class="contrast-company"><p>리더십을 갖춘 인재를 직책에 임명한다</p></div>
-      <div class="contrast-worker"><p>회사 평가에서 높은 점수를 받는 사람이 직책을 맡는다. <strong>현장 신뢰와 평가 점수는 다를 수 있다.</strong></p></div>
+      <div class="contrast-company"><span class="contrast-mobile-label">회사 표현</span><p>리더십을 갖춘 인재를 직책에 임명한다</p></div>
+      <div class="contrast-worker"><span class="contrast-mobile-label">노동자 현실</span><p>회사 평가에서 높은 점수를 받는 사람이 직책을 맡는다. <strong>현장 신뢰와 평가 점수는 다를 수 있다.</strong></p></div>
     </div>
     <div class="contrast-row">
-      <div class="contrast-company"><p>인사관리를 체계화한다</p></div>
-      <div class="contrast-worker"><p>평가를 통해 임금·승진·직책·배치 모두를 <strong>회사가 통제</strong>하는 구조를 만든다.</p></div>
+      <div class="contrast-company"><span class="contrast-mobile-label">회사 표현</span><p>인사관리를 체계화한다</p></div>
+      <div class="contrast-worker"><span class="contrast-mobile-label">노동자 현실</span><p>평가를 통해 임금·승진·직책·배치 모두를 <strong>회사가 통제</strong>하는 구조를 만든다.</p></div>
     </div>
   </div>
 </section>
